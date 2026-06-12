@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patel Harshit — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="wrap">
+
+  <div id="header">
+    <span class="name">Patel Harshit</span>
+    <span class="badge">open to opportunities</span>
+  </div>
+
+  <div id="titlebar">
+    <div class="dot" style="background:#ff5f57"></div>
+    <div class="dot" style="background:#ffbd2e"></div>
+    <div class="dot" style="background:#28c840"></div>
+    <span class="info"><span>harshit</span>@portfolio ~ zsh</span>
+  </div>
+
+  <div id="terminal">
+    <div id="output"></div>
+    <div id="input-row">
+      <span id="prompt-lbl">harshit@portfolio:~$&nbsp;</span>
+      <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="type a command…" aria-label="Terminal command input"/>
+    </div>
+  </div>
+
+  <div id="chips">
+    <button class="chip" onclick="fire('help')">help</button>
+    <button class="chip" onclick="fire('whoami')">whoami</button>
+    <button class="chip" onclick="fire('skills')">skills</button>
+    <button class="chip" onclick="fire('projects')">projects</button>
+    <button class="chip" onclick="fire('experience')">experience</button>
+    <button class="chip" onclick="fire('education')">education</button>
+    <button class="chip" onclick="fire('certifications')">certifications</button>
+    <button class="chip" onclick="fire('contact')">contact</button>
+    <button class="chip" onclick="fire('hire')">hire</button>
+  </div>
+
+  <div id="footer">
+    type <span class="y">help</span> to explore · harshitpatel08411@gmail.com
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

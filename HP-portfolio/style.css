@@ -1,0 +1,239 @@
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body ── */
+body {
+  background: #080c10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glow */
+body::after {
+  content: '';
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(0,200,100,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Wrap ── */
+#wrap {
+  width: 100%;
+  max-width: 780px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ── */
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+#header .name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #00ff88;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#header .badge {
+  font-size: 11px;
+  color: #3fb950;
+  border: 1px solid #1a3a25;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: .06em;
+}
+
+#header .badge::before {
+  content: '● ';
+  color: #00ff88;
+}
+
+/* ── Title Bar ── */
+#titlebar {
+  background: #0d1117;
+  border: 1px solid #1c2a1e;
+  border-bottom: 1px solid #0a1a0e;
+  border-radius: 10px 10px 0 0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#titlebar .info {
+  margin-left: auto;
+  font-size: 11px;
+  color: #2a4a30;
+  letter-spacing: .06em;
+}
+
+#titlebar .info span {
+  color: #3fb950;
+}
+
+/* ── Terminal ── */
+#terminal {
+  background: #080c10;
+  border: 1px solid #1c2a1e;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 0 1px #0a1a0e, 0 24px 60px rgba(0,0,0,.65);
+  cursor: text;
+}
+
+/* ── Output ── */
+#output {
+  padding: 20px 22px 8px;
+  min-height: 420px;
+  max-height: 540px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #cdd9e5;
+  scrollbar-width: thin;
+  scrollbar-color: #1c2a1e #080c10;
+}
+
+#output::-webkit-scrollbar { width: 5px; }
+#output::-webkit-scrollbar-track { background: #080c10; }
+#output::-webkit-scrollbar-thumb { background: #1c2a1e; border-radius: 3px; }
+
+.line {
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cmd-line {
+  margin-bottom: 3px;
+}
+
+/* ── Color Helpers ── */
+.g   { color: #00ff88; }
+.b   { color: #58b0ff; }
+.y   { color: #ffd060; }
+.m   { color: #c792ea; }
+.r   { color: #ff6b6b; }
+.dim { color: #3a5a42; }
+.w   { color: #cdd9e5; }
+
+/* ── Input Row ── */
+#input-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 22px 18px;
+  border-top: 1px solid #0f1f12;
+  gap: 0;
+}
+
+#prompt-lbl {
+  color: #00ff88;
+  font-size: 13px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+#cmd {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #cdd9e5;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 13px;
+  caret-color: #00ff88;
+}
+
+#cmd::placeholder {
+  color: #2a4a30;
+}
+
+/* ── Chips ── */
+#chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.chip {
+  background: #0a1a0e;
+  border: 1px solid #1c2a1e;
+  color: #3fb950;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 11px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .04em;
+}
+
+.chip::before {
+  content: '$ ';
+  opacity: .5;
+}
+
+.chip:hover {
+  background: #0f2a14;
+  border-color: #00ff88;
+  color: #00ff88;
+}
+
+/* ── Footer ── */
+#footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 11px;
+  color: #1c3a22;
+  letter-spacing: .06em;
+}
+
+/* ── Mobile ── */
+@media (max-width: 500px) {
+  #output { font-size: 12px; max-height: 400px; }
+  #cmd, #prompt-lbl { font-size: 12px; }
+  body::after { display: none; }
+}
